@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Fly Next — الطيران والفنادق (متكامل)</title>
+<meta name="description" content="Fly Next — واجهة حجز رحلات وفنادق متكاملة" />
+<style>
+  :root{
+    --primary-blue:#0C2340;
+    --dark-blue:#0A1E3A;
+    --accent-gold:#D4AF37;
+    --accent-orange:#FFA500;
+    --light-blue:#4A90E2;
+    --medium-blue:#1E3A5F;
+    --bg:#f6f6f7;
+    --card:#ffffff;
+    --muted:#6b7785;
+    --text:#102028;
+    --radius:12px;
+    --shadow: 0 10px 30px rgba(11,22,40,0.08);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;padding:0;font-family:"Cairo", "Segoe UI", Roboto, Arial, sans-serif;background:var(--bg);color:var(--text);line-height:1.45;direction:rtl;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .container{max-width:1150px;margin:0 auto;padding:0 16px}
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:999;background:linear-gradient(90deg, var(--primary-blue), var(--dark-blue));
+    color:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px 18px;box-shadow:0 6px 18px rgba(0,0,0,0.12);
+  }
+  .brand{display:flex;gap:12px;align-items:center}
+  .logo{width:56px;height:56px;border-radius:12px;background:#fff;color:var(--primary-blue);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px}
+  nav ul{display:flex;gap:10px;list-style:none;align-items:center;margin:0;padding:0}
+  nav a{color:#fff;padding:8px 10px;border-radius:8px;font-weight:700}
+  nav a:hover{background:rgba(212,175,55,0.15)}
+  .controls{display:flex;gap:8px;align-items:center}
+  .flag-btn{background:transparent;border:1px solid rgba(255,255,255,0.18);color:#fff;padding:6px 10px;border-radius:8px;cursor:pointer;font-weight:700;font-size:18px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+  .flag-btn.active{background:var(--accent-gold);color:var(--primary-blue);border-color:transparent}
+  .login-link{background:rgba(212,175,55,0.25);padding:8px 12px;border-radius:8px;color:#fff;font-weight:700;transition:background 0.3s}
+  .login-link:hover{background:rgba(212,175,55,0.35)}
+
+  /* Hero */
+  .hero{position:relative;height:70vh;min-height:420px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(180deg, rgba(10,30,58,0.7), rgba(10,30,58,0.85)),url('https://i.ibb.co/gMNgqjwT/IMG-1888.jpg');background-size:cover;background-position:center;transform:scale(1.03);z-index:0;filter:contrast(1.02)}
+  .hero .inner{position:relative;z-index:2;max-width:1100px;padding:24px;color:#fff}
+  .hero h1{font-size:40px;color:var(--accent-gold);margin-bottom:6px;text-shadow:0 2px 10px rgba(0,0,0,0.3)}
+  .hero p{font-size:17px;margin-bottom:12px;opacity:0.95}
+  .hero .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn-primary{background:linear-gradient(to right, var(--accent-gold), var(--accent-orange));color:var(--primary-blue);padding:12px 18px;border:none;border-radius:10px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(212,175,55,0.3);transition:transform 0.3s, box-shadow 0.3s}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(212,175,55,0.4)}
+  .btn-outline{background:transparent;color:#fff;border:1px solid rgba(212,175,55,0.5);padding:10px 14px;border-radius:8px;cursor:pointer;transition:background 0.3s}
+  .btn-outline:hover{background:rgba(212,175,55,0.15)}
+
+  /* Booking cards */
+  .booking{width:94%;max-width:980px;background:var(--card);border-radius:var(--radius);padding:18px;margin:12px auto 18px;box-shadow:var(--shadow);border-top:4px solid var(--accent-gold)}
+  .booking h3{margin:0 0 12px;color:var(--primary-blue)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .field{flex:1;min-width:140px}
+  input,select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e6e9ee;background:#fff;font-size:14px;transition:border 0.3s}
+  input:focus,select:focus,textarea:focus{border-color:var(--accent-gold);outline:none}
+  .book-btn{background:linear-gradient(to right, var(--primary-blue), var(--medium-blue));color:#fff;padding:12px;border:none;border-radius:8px;font-weight:800;cursor:pointer;transition:background 0.3s}
+  .book-btn:hover{background:linear-gradient(to right, var(--medium-blue), var(--primary-blue))}
+  .note{font-size:13px;color:var(--muted);margin-top:8px}
+
+  /* Sections */
+  main{max-width:1150px;margin:26px auto;padding:0 16px}
+  .section{background:var(--card);border-radius:12px;padding:20px;margin-bottom:18px;box-shadow:0 8px 28px rgba(0,0,0,0.06);border-top:3px solid var(--accent-gold)}
+  .section h2{color:var(--primary-blue);margin-bottom:12px;position:relative;padding-bottom:8px}
+  .section h2::after{content:"";position:absolute;bottom:0;right:0;width:60px;height:3px;background:linear-gradient(to right, var(--accent-gold), var(--accent-orange));border-radius:2px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .card{background:linear-gradient(180deg,#fff,#fbfbfb);padding:12px;border-radius:10px;border:1px solid #f0f2f5;box-shadow:0 6px 18px rgba(11,22,40,0.04);transition:transform 0.3s, box-shadow 0.3s}
+  .card:hover{transform:translateY(-5px);box-shadow:0 12px 24px rgba(11,22,40,0.1)}
+  .card img{width:100%;height:150px;object-fit:cover;border-radius:8px;margin-bottom:8px}
+  .muted{color:var(--muted);font-size:14px}
+  .card h3{color:var(--primary-blue);margin:8px 0 4px}
+
+  /* Results */
+  .results-wrap{overflow:auto}
+  table{width:100%;border-collapse:collapse;background:var(--card);border-radius:8px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,0.06)}
+  th,td{padding:12px;border-bottom:1px solid #f1f3f5;text-align:center}
+  th{background:linear-gradient(90deg, var(--primary-blue), var(--medium-blue));color:#fff}
+  .action-btn{background:linear-gradient(to right, var(--primary-blue), var(--medium-blue));color:#fff;padding:8px 12px;border-radius:8px;border:none;cursor:pointer;transition:background 0.3s}
+  .action-btn:hover{background:linear-gradient(to right, var(--accent-gold), var(--accent-orange));color:var(--primary-blue)}
+
+  /* Hotel cards */
+  .hotel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .hotel-card{border-radius:10px;background:#fff;overflow:hidden;border:1px solid #f3f4f6;box-shadow:0 6px 18px rgba(0,0,0,0.04);transition:transform 0.3s}
+  .hotel-card:hover{transform:translateY(-5px);box-shadow:0 12px 24px rgba(0,0,0,0.1)}
+  .hotel-card img{height:180px;object-fit:cover;width:100%}
+  .hotel-info{padding:12px}
+
+  /* Reviews */
+  .reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .review{padding:12px;border-radius:10px;background:#fff;border:1px solid #f0f2f5;border-left:4px solid var(--accent-gold)}
+
+  /* Newsletter */
+  .newsletter{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .newsletter input{flex:1;min-width:200px}
+
+  /* Footer & modal */
+  footer{padding:20px;background:var(--primary-blue);color:#fff;text-align:center;border-top:4px solid var(--accent-gold)}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,0.55);display:none;align-items:center;justify-content:center;z-index:2000;padding:12px}
+  .modal.open{display:flex}
+  .panel{background:#fff;padding:18px;border-radius:12px;width:100%;max-width:480px;box-shadow:0 12px 40px rgba(0,0,0,0.2);border-top:4px solid var(--accent-gold)}
+
+  @media (max-width:980px){ .grid{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:640px){
+    nav ul{display:none}
+    .hero{height:55vh}
+    .booking{margin-top:12px}
+    .grid{grid-template-columns:1fr}
+    header{flex-direction:column;gap:15px;padding:15px}
+    .brand{flex-direction:column;text-align:center}
+    .controls{flex-wrap:wrap;justify-content:center}
+  }
+
+  :focus{outline:3px solid rgba(212,175,55,0.3);outline-offset:2px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  @media (max-width:640px){ .flag-btn{padding:6px;font-size:16px} }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header role="banner" aria-label="Fly Next main header">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">✈️</div>
+    <div>
+      <div id="brandTitle" style="font-weight:700;font-size:18px">Fly Next</div>
+      <small id="brandSub" style="opacity:.95;color:rgba(255,255,255,0.9)">فلاي نِكست للطيران والفنادق</small>
+    </div>
+  </div>
+
+  <nav role="navigation" aria-label="Main navigation">
+    <ul>
+      <li><a href="#home" data-nav id="nav0">الرئيسية</a></li>
+      <li><a href="#flights" data-nav id="nav1">الطيران</a></li>
+      <li><a href="#hotels" data-nav id="nav2">الفنادق</a></li>
+      <li><a href="#destinations" data-nav id="nav3">الوجهات</a></li>
+      <li><a href="#transportation" data-nav id="nav6">المواصلات</a></li>
+      <li><a href="#reviews" data-nav id="nav4">آراء العملاء</a></li>
+      <li><a href="#contact" data-nav id="nav5">اتصل بنا</a></li>
+    </ul>
+  </nav>
+
+  <div class="controls">
+    <button class="flag-btn active" id="egBtn" aria-pressed="true" aria-label="Arabic (Egypt)">🇪🇬</button>
+    <button class="flag-btn" id="gbBtn" aria-pressed="false" aria-label="English (UK)">🇬🇧</button>
+    <a href="#" id="openLogin" class="login-link">تسجيل الدخول</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home" aria-label="الصفحة الرئيسية - Fly Next">
+  <div class="inner">
+    <h1 id="heroTitle">سافر مع Fly Next — رفاهية وراحة</h1>
+    <p id="heroSub">احجز رحلاتك وفنادقك بأفضل الأسعار وبواجهة سهلة وسريعة.</p>
+    <div class="actions">
+      <button class="btn-primary" id="discoverBtn">اكتشف العروض</button>
+      <button class="btn-outline" id="aboutBtn">عن الشركة</button>
+    </div>
+  </div>
+</section>
+
+<!-- FLIGHT BOOKING CARD -->
+<section class="booking" id="flights" aria-labelledby="flightHeading">
+  <h3 id="flightHeading">البحث عن الرحلات</h3>
+  <div class="row">
+    <div class="field">
+      <label id="lblFrom" class="muted sr-only">من</label>
+      <input id="from" type="text" placeholder="من — مثلا: القاهرة (CAI)" aria-label="من">
+    </div>
+    <div class="field">
+      <label id="lblTo" class="muted sr-only">إلى</label>
+      <input id="to" type="text" placeholder="إلى — مثلا: دبي (DXB)" aria-label="إلى">
+    </div>
+  </div>
+  <div class="row">
+    <div class="field">
+      <label id="lblDepart" class="muted sr-only">تاريخ المغادرة</label>
+      <input id="depart" type="date" aria-label="تاريخ المغادرة">
+    </div>
+    <div class="field">
+      <label id="lblRet" class="muted sr-only">تاريخ العودة</label>
+      <input id="ret" type="date" aria-label="تاريخ العودة (اختياري)">
+    </div>
+  </div>
+  <div class="row">
+    <div class="field">
+      <label id="lblPass" class="muted sr-only">الركاب</label>
+      <select id="pass" aria-label="عدد الركاب"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
+    </div>
+    <div class="field"><label>&nbsp;</label><button class="book-btn" id="searchFlights">ابحث عن رحلات</button></div>
+  </div>
+  <div class="note" id="flightsNote">ملاحظة: النتائج وهمية للعرض فقط.</div>
+</section>
+
+<!-- HOTEL BOOKING CARD -->
+<section class="booking" id="hotels" aria-labelledby="hotelHeading">
+  <h3 id="hotelHeading">البحث عن الفنادق</h3>
+  <div class="row">
+    <div class="field">
+      <label id="lblCity" class="muted sr-only">المدينة</label>
+      <input id="city" type="text" placeholder="المدينة — مثلاً: دبي" aria-label="المدينة">
+    </div>
+    <div class="field">
+      <label id="lblCheckin" class="muted sr-only">الوصول</label>
+      <input id="checkin" type="date" aria-label="تاريخ الوصول">
+    </div>
+    <div class="field">
+      <label id="lblCheckout" class="muted sr-only">المغادرة</label>
+      <input id="checkout" type="date" aria-label="تاريخ المغادرة">
+    </div>
+  </div>
+  <div class="row">
+    <div class="field">
+      <label id="lblGuests" class="muted sr-only">النزلاء</label>
+      <select id="guests" aria-label="عدد النزلاء"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+    </div>
+    <div class="field"><label>&nbsp;</label><button class="book-btn" id="searchHotels">ابحث عن فنادق</button></div>
+  </div>
+</section>
+
+<!-- Results: Flights -->
+<main>
+  <section class="section" aria-labelledby="resultsFlightsTitle" id="resultsFlights">
+    <h2 id="resultsFlightsTitle">نتائج الرحلات</h2>
+    <div class="results-wrap" id="flightsResultsWrap" aria-live="polite">
+      <table id="flightsTable" role="table" aria-label="نتائج الرحلات" style="display:none">
+        <thead><tr><th id="thCarrier">الخط</th><th id="thDepart">مغادرة</th><th id="thArrive">وصول</th><th id="thDuration">المدة</th><th id="thPrice">السعر</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div id="noFlights" class="muted" style="display:block">اضغط "ابحث عن رحلات" لعرض النتائج.</div>
+    </div>
+  </section>
+
+  <!-- Results: Hotels -->
+  <section class="section" aria-labelledby="resultsHotelsTitle" id="resultsHotels">
+    <h2 id="resultsHotelsTitle">نتائج الفنادق</h2>
+    <div id="hotelGrid" class="hotel-grid" aria-live="polite"></div>
+    <div id="noHotels" class="muted" style="margin-top:12px">اضغط "ابحث عن فنادق" لعرض النتائج.</div>
+  </section>
+
+  <!-- Destinations -->
+  <section class="section" id="destinations">
+    <h2 id="destinationsTitle">وجهات مميزة</h2>
+    <div class="grid">
+      <div class="card"><img src="https://i.ibb.co/6ccj6yr6/IMG-1958.jpg" alt="القاهرة"><h3 id="dest1">القاهرة</h3><p class="muted" id="dest1desc">بوابة التاريخ والثقافة.</p></div>
+      <div class="card"><img src="https://i.ibb.co/F4ghxRK6/IMG-1955.jpg" alt="باريس"><h3 id="dest2">باريس</h3><p class="muted" id="dest2desc">رومانسية أوروبا.</p></div>
+      <div class="card"><img src="https://i.ibb.co/nMzpg9Nq/IMG-1956.jpg" alt="دبي"><h3 id="dest3">دبي</h3><p class="muted" id="dest3desc">رفاهية وتجارب مميزة.</p></div>
+    </div>
+  </section>
+
+  <!-- Featured Hotels -->
+  <section class="section" id="featured-hotels">
+    <h2 id="featuredHotelsTitle">فنادق مميزة</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="https://i.ibb.co/qYzm3Zd1/IMG-2018.jpg" alt="فنادق القاهرة">
+        <h3 id="feat1">فنادق القاهرة</h3>
+        <p class="muted" id="feat1desc">اكتشف أفضل فنادق العاصمة مع إطلالات مميزة.</p>
+        <p class="muted" id="feat1price">السعر: 2200 جنيه مصري</p>
+        <div style="padding:0 12px 12px"><button class="book-btn" data-featured="hotel1">احجز الآن</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://i.ibb.co/CcT44YH/IMG-2015.jpg" alt="فنادق دبي">
+        <h3 id="feat2">فنادق دبي</h3>
+        <p class="muted" id="feat2desc">إقامة فاخرة وخدمات عالمية في قلب المدينة.</p>
+        <p class="muted" id="feat2price">السعر: 3100 جنيه مصري</p>
+        <div style="padding:0 12px 12px"><button class="book-btn" data-featured="hotel2">احجز الآن</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://i.ibb.co/jvK22nbb/IMG-2016.jpg" alt="فنادق فرنسا">
+        <h3 id="feat3">فنادق فرنسا</h3>
+        <p class="muted" id="feat3desc">تمتع بأجواء باريس وإقامات فندقية راقية.</p>
+        <p class="muted" id="feat3price">السعر: 4900 جنيه مصري</p>
+        <div style="padding:0 12px 12px"><button class="book-btn" data-featured="hotel3">احجز الآن</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Transportation -->
+  <section class="section" id="transportation">
+    <h2 id="transportationTitle">وسائل المواصلات</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="https://i.ibb.co/xtVK7PJm/IMG-2951.jpg" alt="خدمة DiDi">
+        <h3 id="trans1">DiDi خدمة</h3>
+        <p class="muted" id="trans1desc">رحلات سريعة وآمنة في أي وقت مع أفضل السائقين.</p>
+        <p class="muted" id="trans1price">السعر يبدأ: 350 جنيه مصري</p>
+        <div style="padding:0 12px 12px"><button class="book-btn" data-transport="didi">اطلب الآن</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://i.ibb.co/KzqGK0Jz/IMG-2960.jpg" alt="كريم">
+        <h3 id="trans2">استمتع مع كريم</h3>
+        <p class="muted" id="trans2desc">رحلات سريعة وآمنة في أي وقت مع أفضل السائقين.</p>
+        <p class="muted" id="trans2price">السعر يبدأ: 250 جنيه مصري</p>
+        <div style="padding:0 12px 12px"><button class="book-btn" data-transport="careem">اطلب الآن</button></div>
+      </div>
+
+      <div class="card">
+        <img src="https://i.ibb.co/FLTQg5ND/IMG-2949.jpg" alt="Uber">
+        <h3 id="trans3">استمتع مع أوبر</h3>
+        <p class="muted" id="trans3desc">رحلات سريعة وآمنة في أي وقت مع أفضل السائقين.</p>
+        <p class="muted" id="trans3price">السعر يبدأ: 300 جنيه مصري</p>
+        <div style="padding:0 12px 12px"><button class="book-btn" data-transport="uber">اطلب الآن</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="section" id="reviews">
+    <h2 id="reviewsTitle">آراء العملاء</h2>
+    <div class="reviews">
+      <div class="review"><strong id="rev1user">محمود</strong><p class="muted" id="rev1text">"واجهة عملية وتجربة سريعة — أحببت سهولة الحجز."</p></div>
+      <div class="review"><strong id="rev2user">سارة</strong><p class="muted" id="rev2text">"حجز الفندق كان واضح وسلس جداً."</p></div>
+      <div class="review"><strong id="rev3user">أحمد</strong><p class="muted" id="rev3text">"خدمة عملاء ممتازة (تجريبي) — أنصح بالتجربة."</p></div>
+    </div>
+  </section>
+
+  <!-- Newsletter & contact -->
+  <section class="section" id="contact">
+    <h2 id="contactTitle">ابق على تواصل</h2>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+      <div class="newsletter" style="flex:1">
+        <input id="newsEmail" type="email" placeholder="بريدك الإلكتروني" aria-label="بريدك الإلكتروني">
+        <button class="book-btn" id="subscribeBtn" style="max-width:160px">اشترك</button>
+      </div>
+      <div style="min-width:220px">
+        <p class="muted" id="office">مكتبنا: ص.ب 12345، مطار القاهرة الدولي</p>
+        <p class="muted" id="contactPhone">هاتف: +20 2 1234 5678 — بريد: support@flynext.com</p>
+      </div>
+    </div>
+    <div id="subscribeMsg" style="margin-top:8px;font-size:14px;color:var(--muted)"></div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <p id="footerRights">©️ <span id="year"></span> Fly Next — جميع الحقوق محفوظة.</p>
+    <p id="footerNote" style="opacity:.9;font-size:13px">نسخة عرضية/تجريبية — لا تقدم حجوزات فعلية.</p>
+  </div>
+</footer>
+
+<!-- Login Modal -->
+<div class="modal" id="loginModal" aria-hidden="true" aria-labelledby="loginTitle">
+  <div class="panel" role="dialog" aria-modal="true" aria-label="modal تسجيل دخول">
+    <h3 id="loginTitle" style="color:var(--primary-blue);margin-bottom:8px">تسجيل الدخول</h3>
+    <form id="loginForm">
+      <input id="loginUser" type="text" placeholder="بريدك أو اسم المستخدم" required style="width:100%;padding:10px;border-radius:8px;border:1px solid #e7ecf3;margin-bottom:8px">
+      <input id="loginPass" type="password" placeholder="كلمة المرور" required style="width:100%;padding:10px;border-radius:8px;border:1px solid #e7ecf3;margin-bottom:8px">
+      <div style="display:flex;gap:8px">
+        <button class="book-btn" type="submit" id="loginBtn" style="flex:1">دخول</button>
+        <button type="button" id="closeLogin" style="flex:1;border-radius:8px;border:1px solid #ddd;background:#fff;cursor:pointer">إلغاء</button>
+      </div>
+    </form>
+    <div id="registerLine" style="margin-top:10px;text-align:center;color:var(--muted)">ليس لديك حساب؟ <a href="#" id="fakeRegister">إنشاء حساب</a></div>
+  </div>
+</div>
+
+<script>
+/* ------------------ Utiliti
